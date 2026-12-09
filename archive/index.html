@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Past Summits — MIT App Inventor Global Education Summit</title>
+  <meta name="description" content="Archived websites from past MIT App Inventor Summits.">
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --mit-red: #A31F34;
+      --mit-red-dark: #8A1A2C;
+      --charcoal: #2D2D2D;
+      --gray-dark: #555;
+      --gray-medium: #777;
+      --gray-light: #F5F5F5;
+      --white: #FFFFFF;
+      --nav-height: 60px;
+
+      /* Shared spacing scale */
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 5rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--charcoal);
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    a {
+      color: var(--mit-red);
+    }
+
+    a:hover {
+      color: var(--mit-red-dark);
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.2;
+    }
+
+    p, li {
+      line-height: 1.65;
+    }
+
+    img, iframe {
+      max-width: 100%;
+    }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 2px solid var(--mit-red);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--mit-red);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--charcoal);
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--mit-red);
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(var(--space-2xl), 7vw, var(--space-3xl)) var(--space-lg);
+    }
+
+    .section--gray {
+      background: var(--gray-light);
+    }
+
+    .section--bordered {
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2rem);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      color: var(--charcoal);
+    }
+
+    .section-title + :not(.section-subtitle) {
+      margin-top: var(--space-xl);
+    }
+
+    .section-subtitle {
+      max-width: 760px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--gray-dark);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Use this wrapper for ordinary prose instead of one-off inline margins. */
+    .content-flow {
+      max-width: 75ch;
+    }
+
+    .content-flow > * + * {
+      margin-top: var(--space-md);
+    }
+
+    .content-flow > h3,
+    .content-flow > h4 {
+      margin-top: var(--space-xl);
+    }
+
+    .content-flow ul,
+    .content-flow ol {
+      padding-left: 1.25rem;
+    }
+
+    .content-flow li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Responsive video */
+    .video-embed {
+      width: min(100%, 800px);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-embed iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(163, 31, 52, 0.70) 0%, rgba(100, 10, 20, 0.75) 100%),
+        url('/MITAIEduSummit2025_HalPresenting_SideView.JPG') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: clamp(4.5rem, 10vw, 6rem) var(--space-lg);
+    }
+
+    .hero .tagline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8), 0 2px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero .details {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8), 0 2px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.1s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn--white {
+      background: var(--white);
+      color: var(--mit-red);
+    }
+
+    .btn--white:hover {
+      background: #f0f0f0;
+    }
+
+    .btn--red, .nav-links a.btn--red {
+      background: var(--mit-red);
+      color: var(--white);
+    }
+
+    .btn--red:hover {
+      background: var(--mit-red-dark);
+    }
+
+    /* Schedule Grid */
+    .schedule-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .schedule-day {
+      background: var(--white);
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      border-top: 4px solid var(--mit-red);
+    }
+
+    .schedule-day__header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .schedule-day__header h3 {
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .schedule-day__header .date {
+      font-size: 0.9rem;
+      color: var(--gray-medium);
+    }
+
+    .schedule-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .schedule-row {
+      display: flex;
+      gap: 1.25rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      align-items: flex-start;
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-time {
+      font-size: 0.72rem;
+      color: var(--gray-medium);
+      white-space: nowrap;
+      min-width: 130px;
+      padding-top: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    .schedule-event {
+      font-size: 0.95rem;
+    }
+
+    .schedule-event__title {
+      font-weight: 600;
+    }
+
+    .schedule-event__detail {
+      font-size: 0.82rem;
+      color: var(--gray-dark);
+      margin-top: 0.2rem;
+      line-height: 1.5;
+    }
+
+    .schedule-event__subs {
+      list-style: none;
+      padding: 0;
+      margin-top: 0.3rem;
+    }
+
+    .schedule-event__subs li {
+      font-size: 0.82rem;
+      color: var(--gray-dark);
+      padding: 0.1rem 0 0.1rem 0.75rem;
+      border: none;
+      border-left: 2px solid #ddd;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Speaker Cards */
+    .speaker-featured {
+      display: flex;
+      gap: 2rem;
+      background: var(--gray-light);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .speaker-featured__photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .speaker-featured__info {}
+
+    .speaker-featured__label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mit-red);
+      margin-bottom: 0.35rem;
+    }
+
+    .speaker-featured__name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .speaker-featured__role {
+      font-size: 0.9rem;
+      color: var(--gray-medium);
+      margin-bottom: 1rem;
+    }
+
+    .speaker-featured__bio {
+      font-size: 0.88rem;
+      color: var(--gray-dark);
+      line-height: 1.65;
+    }
+
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .speaker-card {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: var(--gray-light);
+      border-radius: 8px;
+    }
+
+    .speaker-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #ddd;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--gray-medium);
+      overflow: hidden;
+    }
+
+    .speaker-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .speaker-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .speaker-card p {
+      font-size: 0.85rem;
+      color: var(--gray-medium);
+    }
+
+    @media (max-width: 600px) {
+      .speaker-featured {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    /* Venue */
+    .venue-info {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .venue-details h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .venue-details p {
+      margin-bottom: 0.75rem;
+      color: var(--gray-dark);
+    }
+
+    .venue-details ul {
+      padding-left: 1.25rem;
+      color: var(--gray-dark);
+    }
+
+    .venue-details li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .faq-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      color: var(--charcoal);
+    }
+
+    .faq-item p {
+      color: var(--gray-dark);
+      font-size: 0.95rem;
+    }
+
+    /* Sponsors */
+    .sponsor-tiers {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .sponsor-tier h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--mit-red);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sponsor-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sponsor-placeholder {
+      width: 150px;
+      height: 60px;
+      background: #e8e8e8;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--gray-medium);
+    }
+
+    .sponsor-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.25rem;
+      margin: 2rem 0 2rem;
+    }
+
+    .sponsor-tier-card:nth-child(1),
+    .sponsor-tier-card:nth-child(2) {
+      grid-column: span 3;
+    }
+
+    .sponsor-tier-card:nth-child(3),
+    .sponsor-tier-card:nth-child(4),
+    .sponsor-tier-card:nth-child(5) {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 640px) {
+      .sponsor-tier-grid {
+        grid-template-columns: 1fr;
+      }
+      .sponsor-tier-card:nth-child(n) {
+        grid-column: span 1;
+      }
+    }
+
+    .sponsor-tier-card {
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sponsor-tier-card__name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mit-red);
+      margin-bottom: 0.4rem;
+    }
+
+    .sponsor-tier-card__price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+
+    .sponsor-tier-card__benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .sponsor-tier-card__benefits li::before {
+      content: "✓ ";
+      color: var(--mit-red);
+      font-weight: 700;
+    }
+
+    /* CTA Section */
+    .cta {
+      background: var(--mit-red);
+      color: var(--white);
+      text-align: center;
+      padding: clamp(3.5rem, 7vw, 5rem) var(--space-lg);
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: var(--space-lg);
+    }
+
+    .cta .cta-note {
+      margin: var(--space-md) 0 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      opacity: 0.85;
+    }
+
+    .sponsor-contact {
+      margin: var(--space-lg) 0 0;
+    }
+
+    .logo-strip {
+      padding-block: var(--space-2xl);
+    }
+
+    .logo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2xl);
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--charcoal);
+      color: #ccc;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .footer p + p {
+      margin-top: var(--space-xs);
+    }
+
+    .footer a {
+      color: #eee;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (min-width: 640px) {
+      .venue-info {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        overflow-x: hidden;
+      }
+
+      .nav {
+        padding: 0 0.75rem;
+      }
+
+
+      .nav-toggle {
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1rem 1.5rem;
+        border-bottom: 2px solid var(--mit-red);
+        gap: 0.75rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+
+    .nav-brand-text {
+      color: var(--mit-red);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav-brand nav-brand-text" href="/">App Inventor Summit 2027</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="/">2027 Summit</a></li>
+      <li><a href="/archive/">Past Years</a></li>
+    </ul>
+  </nav>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Past Summits</h2>
+    <p class="section-subtitle">Archived websites from previous MIT App Inventor Summits</p>
+    <div class="content-flow">
+      <ul>
+        <li><a href="/archive/2026/">2026 &mdash; MIT App Inventor Global Education Summit</a> (July 6&ndash;8, 2026, Stata Center, MIT)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 <a href="https://appinventor.mit.edu" target="_blank" rel="noopener">MIT App Inventor</a>. All rights reserved.</p>
+      <p>Massachusetts Institute of Technology &middot; 77 Massachusetts Ave, Cambridge, MA 02139</p>
+      <p><a href="https://accessibility.mit.edu" target="_blank">Accessibility</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
